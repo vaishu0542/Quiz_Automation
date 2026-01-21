@@ -1,0 +1,182 @@
+/* ... (Previous CSS remains, we will just start our new styles for Results at the end or replace relevant parts) ... */
+/* IMPORTANT: Since I am appending/replacing, I will provide the new specific styles for the result section. */
+
+/* New Result Section Styles matching Screenshot */
+.result-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.result-header h2 {
+    font-size: 32px;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.result-header p {
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+/* Stats Grid - 4 Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Stats Colors */
+.stat-card.correct {
+    background-color: #e6f9ed;
+    color: #2ecc71;
+}
+
+.stat-card.wrong {
+    background-color: #fdeaea;
+    color: #e74c3c;
+}
+
+.stat-card.time {
+    background-color: #e6f2f9;
+    color: #3498db;
+}
+
+.stat-card.accuracy {
+    background-color: #f3e5f5;
+    color: #9c27b0;
+}
+
+.stat-card .icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.stat-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: inherit;
+}
+
+.stat-card p {
+    font-size: 14px;
+    opacity: 0.8;
+    color: inherit;
+}
+
+/* Questionnaire Breakdown */
+.breakdown-container {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.breakdown-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.breakdown-header i {
+    font-size: 20px;
+    color: var(--primary-color);
+}
+
+.breakdown-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    gap: 15px;
+}
+
+.breakdown-item:last-child {
+    margin-bottom: 0;
+}
+
+.breakdown-item.correct {
+    background: #e6f9ed66;
+    border-left: 4px solid #2ecc71;
+}
+
+.breakdown-item.incorrect {
+    background: #fdeaea66;
+    border-left: 4px solid #e74c3c;
+}
+
+.breakdown-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.breakdown-item.correct .breakdown-icon {
+    background: #2ecc71;
+}
+
+.breakdown-item.incorrect .breakdown-icon {
+    background: #e74c3c;
+}
+
+.breakdown-content {
+    flex: 1;
+}
+
+.breakdown-q-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.breakdown-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.breakdown-detail span.success {
+    color: #2ecc71;
+    font-weight: 500;
+}
+
+.breakdown-detail span.danger {
+    color: #e74c3c;
+    font-weight: 500;
+}
+
+.breakdown-time {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Test Your Knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="icon-box">
+                    <i class='bx bxs-brain'></i>
+                </div>
+                <div>
+                    <h1>Quizify</h1>
+                    <p>Test your knowledge</p>
+                </div>
+            </div>
+            <div class="theme-toggle">
+                <!-- Theme toggle can go here if needed later -->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- SECTION 1: Setup / Home -->
+            <section id="setup-section" class="active-section">
+
+                <div class="category-selection">
+                    <h2>Select Category</h2>
+                    <div class="grid-container" id="category-grid">
+                        <!-- Categories injected by JS -->
+                    </div>
+                </div>
+
+                <div class="difficulty-selection">
+                    <h2>Select Difficulty</h2>
+                    <div class="grid-container" id="difficulty-grid">
+                        <div class="card difficulty-card" data-difficulty="easy">
+                            <div class="emoji-icon">😊</div>
+                            <h3>Easy</h3>
+                            <p><i class='bx bx-time'></i> 30s per question</p>
+                        </div>
+                        <div class="card difficulty-card" data-difficulty="medium">
+                            <div class="emoji-icon">🤔</div>
+                            <h3>Medium</h3>
+                            <p><i class='bx bx-time'></i> 20s per question</p>
+                        </div>
+                        <div class="card difficulty-card" data-difficulty="hard">
+                            <div class="emoji-icon">🥵</div>
+                            <h3>Hard</h3>
+                            <p><i class='bx bx-time'></i> 15s per question</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button id="start-btn" class="primary-btn" disabled>
+                        <i class='bx bxs-rocket'></i> Start Quiz
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Quiz -->
+            <section id="quiz-section" class="hidden-section">
+                <div class="quiz-header">
+                    <div class="badge-container">
+                        <span id="current-category-badge" class="badge">General Knowledge</span>
+                        <span id="current-difficulty-badge" class="badge warning">Medium</span>
+                    </div>
+                    <div class="timer-circle">
+                        <svg>
+                            <circle cx="40" cy="40" r="36"></circle>
+                            <circle cx="40" cy="40" r="36" id="timer-progress"></circle>
+                        </svg>
+                        <div class="time-text">
+                            <span id="time-left">00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="quiz-progress-bar"></div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-meta">
+                        <span>Question <span id="q-current">1</span> of <span id="q-total">5</span></span>
+                    </div>
+                    <h2 id="question-text">Who wrote 'Romeo and Juliet'?</h2>
+                </div>
+
+                <div class="options-container" id="options-list">
+                    <!-- Options injected by JS -->
+                </div>
+
+                <div class="quiz-footer">
+                    <button id="next-btn" class="primary-btn">Next Question <i
+                            class='bx bx-right-arrow-alt'></i></button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Results -->
+            <section id="result-section" class="hidden-section">
+                <div class="result-header">
+                    <h2>Quiz Complete!</h2>
+                    <p id="result-subtitle">Here's how you performed</p>
+                </div>
+
+                <!-- 4 Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card correct">
+                        <div class="icon"><i class='bx bx-check'></i></div>
+                        <h3 id="stat-correct">0</h3>
+                        <p>Correct</p>
+                    </div>
+                    <div class="stat-card wrong">
+                        <div class="icon"><i class='bx bx-x'></i></div>
+                        <h3 id="stat-wrong">0</h3>
+                        <p>Incorrect</p>
+                    </div>
+                    <div class="stat-card time">
+                        <div class="icon"><i class='bx bx-time-five'></i></div>
+                        <h3 id="stat-time">0s</h3>
+                        <p>Avg Time</p>
+                    </div>
+                    <div class="stat-card accuracy">
+                        <div class="icon"><i class='bx bx-target-lock'></i></div>
+                        <h3 id="stat-accuracy">0%</h3>
+                        <p>Accuracy</p>
+                    </div>
+                </div>
+
+                <!-- Row 1: Charts & Performance -->
+                <div class="results-grid-top">
+                    <!-- Answer Distribution -->
+                    <div class="result-card">
+                        <h3>Answer Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Overall Performance -->
+                    <div class="result-card">
+                        <h3>Overall Performance</h3>
+                        <div class="performance-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" id="performance-ring" stroke-dasharray="0, 100" d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="15" class="percentage" id="score-percentage">0%</text>
+                                <text x="18" y="25" class="label">Score</text>
+                            </svg>
+                        </div>
+                        <p class="motivation-text" id="motivation-text">Keep learning!</p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Time Chart -->
+                <div class="result-card full-width" style="margin-bottom: 30px;">
+                    <h3>Time Spent per Question</h3>
+                    <div class="chart-wrapper wide">
+                        <canvas id="timeBarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Question Breakdown -->
+                <div class="breakdown-container">
+                    <div class="breakdown-header">
+                        <i class='bx bx-list-ul'></i>
+                        <h3>Question Breakdown</h3>
+                    </div>
+                    <div id="question-breakdown-list">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+
+                <div class="action-area" style="justify-content: center; margin-top: 40px;">
+                    <button id="restart-btn" class="primary-btn">
+                        <i class='bx bx-refresh'></i> Play Again
+                    </button>
+                    <!-- New Quiz Button (Top Right in Screenshot) is usually a reset, sticking to one main button for now or moving it if requested exactly -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
